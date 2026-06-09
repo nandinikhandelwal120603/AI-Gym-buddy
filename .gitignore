@@ -1,0 +1,7 @@
+node_modules/
+.env
+dist/
+.DS_Store
+cut_output/
+renamed_images/
+Gemini_Generated_Image_*.png

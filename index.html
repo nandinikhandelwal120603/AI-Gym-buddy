@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Gym Trainer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Setup screen injected here -->
+  </div>
+
+  <!-- Workout layer (always in DOM, hidden until workout starts) -->
+  <video id="video" autoplay playsinline muted></video>
+  <canvas id="canvas"></canvas>
+
+  <!-- HUD overlay -->
+  <div id="hud" class="hidden">
+    <div id="hud-exercise"></div>
+    <div id="hud-reps"></div>
+    <div id="hud-progress-wrap"><div id="hud-progress-bar"></div></div>
+    <div id="hud-next"></div>
+    <div id="hud-feedback"></div>
+    <div class="hud-animation">
+      <img id="hud-img" src="" class="hidden" />
+    </div>
+  </div>
+
+  <!-- Rest screen -->
+  <div id="rest-screen" class="hidden">
+    <div class="rest-content">
+      <div class="rest-label">REST</div>
+      <div id="rest-timer" class="rest-timer">15</div>
+      <div id="rest-next-label" class="rest-next"></div>
+    </div>
+  </div>
+
+  <!-- Complete screen -->
+  <div id="complete-screen" class="hidden">
+    <div class="complete-content">
+      <div class="complete-title">WORKOUT COMPLETE 💪</div>
+      <div id="complete-summary" class="complete-summary"></div>
+      <button id="complete-restart" class="btn-primary">Start New Workout</button>
+    </div>
+  </div>
+
+  <!-- Calibration screen -->
+  <div id="calibration-screen" class="hidden">
+    <div class="calibration-content">
+      <div class="calibration-title">Calibrating...</div>
+      <div id="calibration-status" class="calibration-status">Please step into the frame. Full body must be visible.</div>
+    </div>
+  </div>
+
+  <!-- Lock overlay -->
+  <div id="lock-overlay" class="hidden">
+    <div class="lock-msg">🔒 Complete your set to continue</div>
+  </div>
+
+  <!-- Test overlay -->
+  <div id="test-overlay" class="hidden" style="position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%); z-index: 100; display: flex; gap: 16px;">
+    <button id="test-works-btn" style="background: rgba(0,255,136,0.9); color: black; padding: 16px 32px; border-radius: 12px; font-weight: 900; font-size: 20px; border: none; cursor: pointer;">WORKS ✅</button>
+    <button id="test-broken-btn" style="background: rgba(255,68,68,0.9); color: white; padding: 16px 32px; border-radius: 12px; font-weight: 900; font-size: 20px; border: none; cursor: pointer;">FAILS ❌</button>
+    <button id="test-cancel-btn" style="background: #333; color: white; padding: 16px 24px; border-radius: 12px; font-weight: bold; font-size: 16px; border: none; cursor: pointer;">Cancel</button>
+  </div>
+
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>
